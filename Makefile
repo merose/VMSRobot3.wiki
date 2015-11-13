@@ -3,9 +3,9 @@ ASCIIDOC=asciidoctor
 
 FILES=\
   Home.html \
-  driving.html
+  Driving.html
 
-%.html: %.adoc
+%.html: %.asciidoc
 	$(ASCIIDOC) $<
 
 all: $(FILES)
