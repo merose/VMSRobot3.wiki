@@ -6,4 +6,4 @@ Welcome to the VMSRobot3 wiki!
 
 == Lessons
 
-link:Driving[Driving the robot]
+link:Driving[1. Driving the robot]
