@@ -1,0 +1,142 @@
+:imagesdir: ./images
+
+= Lesson 1. Driving the Robot
+
+In this lesson you will modify example sketches to achieve new goals.
+
+== The Structure of Arduino Sketches
+
+Programs for an Arduino microcontroller are called sketches. This is an Arduino term that isn't as widely used outside the world of Arduino programming, so I may call them sketches or slip up and call them programs.
+
+Let's look more closely at the Blink example sketch.
+
+----
+int led = 13;
+
+// the setup routine runs once when you press reset:
+void setup() {
+  // initialize the digital pin as an output
+  pinMode(led, OUTPUT);     
+}
+
+// the loop routine runs over and over again forever:
+void loop() {
+  digitalWrite(led, HIGH);   // turn the LED on (HIGH is the voltage level)
+  delay(1000);               // wait for a second
+  digitalWrite(led, LOW);    // turn the LED off by making the voltage LOW
+  delay(1000);               // wait for a second
+}
+----
+
+Some lines starting with `//` in the original have been removed. Those are comment lines that serve to explain how the program works, but they do not add any instructions to the robot.
+
+`int led = 13`::
+This line defines a _variable_, which is like a box to hold a number. In this sketch the value of the variable never changes, it always has the value 13, which is an Arduino digital pin number that can be used to control an LED on the Romeo board.
+
+`void setup() {...}`::
+These lines define a _function_, which is a collection of instructions for the robot. The `setup` function is run once, at the beginning, to initialize the robot state.
+
+`pinMode(led, OUTPUT);`::
+This instruction tells the Romeo board that we will be using pin 13 for output. In other words, we will change the voltage on pin 13 from 0V to +5V to control something, in this case a white LED on the Romeo board that is connected to digital pin 13.
+
+`void loop() {...}`::
+These lines define another function called `loop`. In an Arduino sketch, after running the `setup` function,  the `loop` function is called repeatedly, as fast as possible, forever. Anything you want to repeat can be placed in the `loop` function.
+
+`digitalWrite(led, HIGH);`::
+This instruction changes the voltage on pin 13 to +5V, turning on the LED. You can also write `LOW` to change the voltage to 0V, which will turn off the LED.
+
+`delay(1000);`::
+This instruction causes the sketch to pause for 1000 milliseconds (1 second). You can delay any amount of time you want, from 1 ms to 32,768 ms, about 33 seconds.
+
+== Details About the Built-in LED
+
+All Arduino boards have an on-board LED connected to digital pin 13. You can turn the LED on by writing a HIGH (+5V) value using `digitalWrite()` to pin 13, and turn it off by writing LOW.
+
+LEDs need resistors connected in-line to limit the amount of current flowing. The board provides a resistor for you. Later, when we control an external LED, we'll have to also add an external resistor.
+
+== Changing Blink Timing
+
+. Again open the Blink example by going to File &gt; Examples &gt; 01.Basics &gt; Blink.
+. Save the sketch to a new file using "File &gt; Save As...". You can name it whatever you like, perhaps "MyBlink".
+
+Let's look at the example again. The main work is in the `loop()` function:
+
+----
+void loop() {
+  digitalWrite(led, HIGH);
+  delay(1000);
+  digitalWrite(led, LOW);
+  delay(1000);
+}
+----
+
+This code is run repeatedly, forever. It first changes the voltage level on the "led" pin (which is defined to be 13 earlier in the program) to HIGH, or +5 Volts. Then it waits 1000 milliseconds, then changes the voltage level to LOW (zero Volts), and then waits another 1000 ms. This sequence of four steps is run as fast as possible, forever.
+
+=== Challenge 1: Fast Blinking
+
+Modify the program to blink the LED on and off twice as fast.
+
+=== Challenge 2: Uneven Blinking
+
+Modify the program to blink the LED on for 2 seconds, then off for 1/2 second.
+
+== Details About the Motor Control
+
+The DFRobot Romeo v2 has a built-in motor driver circuit that can control two electric motors. The circuitry is hard-wired to use digital pins 4–7 for control, as follows:
+
+[options="header", width="50%"]
+|===
+| Pin | Usage
+
+| 4 | M1 direction
+| 5 | M1 speed
+| 6 | M2 speed
+| 7 | M2 direction
+|===
+
+The two direction pins are controlled by using `digitalWrite()` with a value of HIGH or LOW. The way we wired the motors in class, HIGH means forward for both motors and LOW means backward, but if you wire the motors the opposite way it will reverse the sense.
+
+The speed pins are controlled by using `analogWrite()` with a value from 0 (stopped) to 255 (full power). You'll notice that you can't use values smaller than some threshold, maybe about 50, because the motor will stall.
+
+For example, this code drives both motors forward at top speed:
+
+----
+digitalWrite(4, HIGH);
+analogWrite(5, 255);
+digitalWrite(7, HIGH);
+analogWrite(6, 255);
+----
+
+Since we may want to change motor speeds in various ways in a sketch, and since we may want to go backward or forward, all the example sketches from this point forward will isolate the motor control into a function called `setSpeed`. This function will take two values, the desired speeds of the left and right motors, as integer values from -255 (full reverse) to +255 (full forward). So instead of using the clumsy code above, our sketches would use this code instead:
+
+----
+setSpeed(255, 255); // Drive full speed ahead.
+----
+
+You may want to look at the `setSpeed` function in more detail in the DriveForward example, below.
+
+== Driving Forward
+In these challenges, you will first try out an example that drives the robot forward, the modify it to change the robot's behavior.
+
+. Open the example program File &gt; Examples &gt; VMSRobot3 &gt; DriveForward.
+. Check the program for errors.
+. Upload the program to your robot.
+. Disconnect the USB cable from the robot
+. Pick a spot on the floor where the robot can drive straight for a couple of meters.
+. Turn on the power, place it on the floor, and press S1. The robot should drive forward for 5 seconds and stop.
+
+=== Challenge 3: Driving to the Left and Right
+
+Save the DriveForward program to a new name using Save As..., then modify the program to drive for 5 seconds in a curve to the left. Then modify the program to drive in a curve to the right.
+
+=== Challenge 4: Turning in Place
+
+Modify the program to pivot in place to the left and right.
+
+=== Challenge 5: There and Back
+
+Modify the program to drive forward, turn around 180 degrees, then drive back, more-or-less to its starting point. (Don't worry if you can't get back to exactly the same spot. Later, we'll add sensors to help.)
+
+=== What Else Can You Do?
+
+Make up your own challenge. Can you drive in a circle? A triangle? Zig-zag?

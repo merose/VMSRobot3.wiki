@@ -1,0 +1,9 @@
+:imagesdir: ./images
+
+= Home
+
+Welcome to the VMSRobot3 wiki!
+
+== Lessons
+
+link:driving.adoc[Driving the robot]
