@@ -3,7 +3,8 @@ ASCIIDOC=asciidoctor
 
 FILES=\
   Home.html \
-  Driving.html
+  Driving.html \
+  DrivingOnATable.html
 
 %.html: %.asciidoc
 	$(ASCIIDOC) $<

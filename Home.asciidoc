@@ -7,3 +7,4 @@ Welcome to the VMSRobot3 wiki!
 == Lessons
 
 link:Driving[1. Driving the robot]
+link:DrivingOnATable[2. Driving on a table top]

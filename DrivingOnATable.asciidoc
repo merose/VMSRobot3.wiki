@@ -1,0 +1,142 @@
+:imagesdir: ./images
+
+= Lesson 2. Driving on a Table Top
+
+Using the downward-pointing sensors, we can modify a program to drive around on a table top and not fall off.
+
+== Reading Arduino Pin Values
+
+The Arduino has two sets of pins, _analog pins_ and _digital
+pins_. Our Romeo BLE controller color-codes the pins &ndash; the
+digital pins are green, and the analog pins are blue.
+
+image:Romeo-BLE-Robot-Controller-pinout-600x600.jpg[Romeo BLE controller board]
+
+=== Reading and Writing Pin Values
+
+The Arduino can sense or control things in the outside world by
+detecting or outputting voltages on the pins. The voltages can range
+from 0V (zero volts) to +5V. (Other microcontrollers may have a
+different voltage range.)
+
+We can read or write the pins in a _digital_ fashion, that is,
+converting between voltages and the numbers 0 and 1, or in an _analog_
+fashion, mapping between voltages and a numeric range. Some sensors or
+actuators (like a motor) use analog voltages and others use digital
+voltages.
+
+=== Reading and Writing Digital Values
+
+Despite the way the Arduino calls the pins _analog_ or _digital_, we
+can read or write digitally _to any pin_. There are two Arduino
+functions to access the pins digitally.
+
+`digitalRead(pin)`::
+Gets a pin voltage value digitally. The value will
+either be `HIGH` (+5V) or `LOW` (0V). (The cutoff point is about 2.5V:
+anything below this will be `LOW`, and anything above this will be
+`HIGH`.)
+
+`digitalWrite(pin, value)`::
+Sets a pin voltage value digitally. The
+value should either be `HIGH` (+5V) or `LOW` (0V).
+
+.Getting Help
+You can read the official Arduino documentation for these
+functions in the _Language Reference_, accessible through the menu
+option `Help` > `Reference`. You can quickly go to the documentation
+on a single function by putting the cursor on the function in your
+code and selecting `Help` > `Find in Reference`.
+
+The pin numbers are 0 to 13 for the digital pins, and *A0* through
+*A7* for the analog pins. (Other Arduino-compatible boards may only
+have A0 through A5.) A7 is also used to read the built-in switches, as
+we'll see below, so we won't use that pin.
+
+== Sensing the Table Edge
+
+Our two downward-pointing sensors can detect the edge of a table or a
+dark black line such as electrical tape. (They can&rsquo;t tell the
+difference between a table edge and a dark line, however.) These
+sensors are connected to pins `A2` (left) and `A3` (right), and are
+read digitally.
+
+`digitalRead(A2)`:: Will be `LOW` if the table edge is detected on the
+left sensor, `HIGH` otherwise. (The opposite of how the green LED on
+the sensor works: it turns on if the table edge is detected.)
+
+`digitalRead(A3)`:: Will be `LOW` if the table edge is detected on the
+right, `HIGH` otherwise.
+
+=== Example: Driving Along the Edge
+
+.Update Your Libraries
+Make sure you copy the latest software from the instructors USB
+stick to your drive. Copy the entire `VMSRobot3` directory into your
+`Documents/Arduino/libraries` folder, overwriting whatever you have
+there.
+
+Run the example `FollowEdge` like this:
+
+. Start the Arduino IDE.
+. Open the example by selecting `File` > `Examples` > `VMSRobot3` >
+`FollowEdge`.
+. Connect your robot and upload the example.
+. Disconnect your robot, place it on a table free of obstructions, and
+turn it on.
+. Press switch S1 to start.
+
+Your robot should drive forward in a curve to the right until it
+detects a table edge, then back up a bit to the left and continue. In
+this way it should drive around the table, keeping close the the table
+edge.
+
+=== Challenge: King of the Table
+
+Your job is to modify the `FollowEdge` example to knock plastic cups
+off the table.
+
+. Save the program to a new file, perhaps called `TableKing`.
+
+. Find the portion of code where the robot backs up a bit, turning to the
+left. Modify this code so that it turns more sharply to the left, so
+that it will drive back across the table rather than hugging the edge.
+
+. Place some plastic cups on the table and try your program out. Does
+the robot successfully knock off the cups?
+
+. It may be better to drive straight when trying to knock off the
+cups. Modify the program to drive straight when going forward rather
+than curving to the right.
+
+. Your robot may get stuck in a rut because it always backs up and
+turns the same amount. There is a function called `random()` that
+returns a random number in some range. For example, `random(10, 20)`
+will return a random number between 10 and 20. Modify your robot to
+use `random()` to turn a random amount when backing up. (Hint: you
+just need to randomize the time spent.) Does this work better at
+knocking off cups?
+
+.Using `random()`
+There are two ways to use random. `random(max)` will return an
+integer between 0 and `max`, while `random(min, max)` will return an
+integer between `min` and `max`. The numbers generated will be the
+same every time you run the program unless you call `randomseed()` in
+the `setup()` function. See the Arduino documentation on `random()`
+for an example.
+
+.Pseudo-random Numbers
+Nothing in a computer is truly _random_. We like it that way so that
+we get the same output every time we run a program with the same
+inputs. But that makes it harder to intentionally act in a random
+fashion.
+
+Smart people have created ways for computers to simulate randomness,
+to the point that it is hard to distinguish from true randomness, but
+it still isn&rsquo;t truly _random_. Computer scientists have coined
+the term _pseudo-random_ for algorithms that simulate randomness in
+this way. The Arduino `random()` function is an example of a
+_pseudo-random number generator_, that is, a piece of code that
+creates a sequence of numbers that simulates
+randomness. &ldquo;Pseudo-random&rdquo; is cumbersome enough that we
+often use the term &ldquo;random&rdquo; when we mean pseudo-random.
